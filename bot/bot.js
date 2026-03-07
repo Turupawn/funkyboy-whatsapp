@@ -13,10 +13,10 @@ const PREFIX = process.env.PREFIX || ".alpacino";
 
 async function askFunkyboy(prompt) {
   try {
-    const res = await fetch(`${FUNKYBOY_URL}/generate`, {
+    const res = await fetch(`${FUNKYBOY_URL}/v1/generate`, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ prompt }),
+      body: JSON.stringify({ prompt, tier: "xs" }),
       signal: AbortSignal.timeout(120000),
     });
     const data = await res.json();
